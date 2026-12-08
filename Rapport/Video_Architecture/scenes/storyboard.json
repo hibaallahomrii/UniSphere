@@ -1,0 +1,55 @@
+{
+  "title": "UniSphere — Architecture logicielle et justification des choix technologiques",
+  "slogan": "One Platform. Every Student Need.",
+  "resolution": "1920x1080",
+  "aspectRatio": "16:9",
+  "totalDurationSeconds": 210,
+  "language": "fr",
+  "scenes": [
+    {
+      "id": 1,
+      "name": "Introduction",
+      "start": 0,
+      "end": 20,
+      "duration": 20,
+      "keywords": ["UniSphere", "Architecture SOA", "Services Web"],
+      "assets": ["assets/capture_ui_v3.png"]
+    },
+    {
+      "id": 2,
+      "name": "Architecture générale",
+      "start": 20,
+      "end": 100,
+      "duration": 80,
+      "keywords": ["React + TypeScript", "Java 17 / Jakarta EE 10", "Tomcat 10.1", "SOAP /ws", "REST /api", "Logique métier", "DAO", "MySQL 8.4", "XML / XSD / XPath"],
+      "assets": ["assets/architecture_unisphere.svg", "assets/capture_mysql.png"]
+    },
+    {
+      "id": 3,
+      "name": "Communication SOAP et REST",
+      "start": 100,
+      "end": 140,
+      "duration": 40,
+      "keywords": ["Flux HTTP", "SOAP /ws", "WSDL", "UniStudent", "REST /api", "JSON"],
+      "assets": ["assets/flux_soap_rest.svg", "assets/capture_soapui.png", "assets/capture_wsdl.png", "assets/capture_api_health.png"]
+    },
+    {
+      "id": 4,
+      "name": "Justification des choix technologiques",
+      "start": 140,
+      "end": 200,
+      "duration": 60,
+      "keywords": ["Java 17", "Jakarta EE 10", "Tomcat 10.1", "SOAP/WSDL", "REST/JSON", "React/TypeScript", "MySQL 8.4", "XML/XSD/XPath", "Maven/JUnit"],
+      "assets": ["assets/capture_maven.png"]
+    },
+    {
+      "id": 5,
+      "name": "Conclusion",
+      "start": 200,
+      "end": 210,
+      "duration": 10,
+      "keywords": ["Modularité", "Interopérabilité", "Séparation des responsabilités"],
+      "assets": ["assets/capture_ui_v3.png"]
+    }
+  ]
+}

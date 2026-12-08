@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://unisphere.com/xml/resources"
+           xmlns:tns="http://unisphere.com/xml/resources"
+           elementFormDefault="qualified">
+
+    <!-- Élément racine : catalogue de ressources pédagogiques (UniResources) -->
+    <xs:element name="resourcesCatalog" type="tns:ResourcesCatalogType"/>
+
+    <xs:complexType name="ResourcesCatalogType">
+        <xs:sequence>
+            <xs:element name="resource" type="tns:ResourceItemType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="version" type="xs:string" use="optional" default="1.0"/>
+    </xs:complexType>
+
+    <xs:complexType name="ResourceItemType">
+        <xs:sequence>
+            <xs:element name="title" type="tns:NonEmptyTitle"/>
+            <xs:element name="description" type="xs:string" minOccurs="0"/>
+            <xs:element name="subject" type="tns:NonEmptyTitle"/>
+            <xs:element name="resourceUrl" type="xs:anyURI"/>
+            <xs:element name="authorMatricule" type="xs:string"/>
+        </xs:sequence>
+        <xs:attribute name="id" type="xs:int" use="optional"/>
+        <xs:attribute name="type" type="tns:ResourceCategoryType" use="required"/>
+        <xs:attribute name="semester" type="tns:SemesterNumberType" use="required"/>
+    </xs:complexType>
+
+    <xs:simpleType name="NonEmptyTitle">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="2"/>
+            <xs:maxLength value="180"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="ResourceCategoryType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="COURS"/>
+            <xs:enumeration value="TD"/>
+            <xs:enumeration value="TP"/>
+            <xs:enumeration value="EXAMEN"/>
+            <xs:enumeration value="RESUME"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SemesterNumberType">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

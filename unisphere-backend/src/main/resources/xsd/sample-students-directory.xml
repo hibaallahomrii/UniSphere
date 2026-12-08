@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<studentsDirectory xmlns="http://unisphere.com/xml/student" university="UniSphere">
+    <studentRecord>
+        <id>1</id>
+        <matricule>UNI-2026-001</matricule>
+        <firstName>Salma</firstName>
+        <lastName>Benali</lastName>
+        <email>salma.benali@unisphere.edu</email>
+        <major>Génie Logiciel</major>
+        <academicLevel>ING3</academicLevel>
+        <semester>5</semester>
+        <role>STUDENT</role>
+        <active>true</active>
+    </studentRecord>
+    <studentRecord>
+        <id>2</id>
+        <matricule>UNI-2026-002</matricule>
+        <firstName>Youssef</firstName>
+        <lastName>Khelifi</lastName>
+        <email>youssef.khelifi@unisphere.edu</email>
+        <major>Systèmes Distribués</major>
+        <academicLevel>L3</academicLevel>
+        <semester>5</semester>
+        <role>STUDENT</role>
+        <active>true</active>
+    </studentRecord>
+    <studentRecord>
+        <id>3</id>
+        <matricule>UNI-2026-003</matricule>
+        <firstName>Ines</firstName>
+        <lastName>Trabelsi</lastName>
+        <email>ines.trabelsi@unisphere.edu</email>
+        <major>Intelligence Artificielle</major>
+        <academicLevel>M1</academicLevel>
+        <semester>2</semester>
+        <role>STUDENT</role>
+        <active>false</active>
+    </studentRecord>
+</studentsDirectory>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<studentRecord xmlns="http://unisphere.com/xml/student">
+    <id>1</id>
+    <matricule>UNI-2026-001</matricule>
+    <firstName>Salma</firstName>
+    <lastName>Benali</lastName>
+    <email>salma.benali@unisphere.edu</email>
+    <major>Génie Logiciel</major>
+    <academicLevel>ING3</academicLevel>
+    <semester>5</semester>
+    <role>STUDENT</role>
+    <active>true</active>
+</studentRecord>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee https://jakarta.ee/xml/ns/jakartaee/web-app_6_0.xsd"
+         version="6.0">
+
+    <display-name>UniSphere SOA Platform</display-name>
+
+    <!-- =================================================================== -->
+    <!-- 1. Configuration SOAP (Metro 4 / Servlet 6.0)                       -->
+    <!--    WSServletContextListener est enregistré auto. par Metro 4        -->
+    <!-- =================================================================== -->
+    <servlet>
+        <servlet-name>UniSphereSoapServlet</servlet-name>
+        <servlet-class>com.sun.xml.ws.transport.http.servlet.WSServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>UniSphereSoapServlet</servlet-name>
+        <url-pattern>/ws/health</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UniSphereSoapServlet</servlet-name>
+        <url-pattern>/ws/students</url-pattern>
+    </servlet-mapping>
+
+    <!-- =================================================================== -->
+    <!-- 2. Configuration REST (Jersey 3.1 / Jakarta REST) sur /api/*        -->
+    <!-- =================================================================== -->
+    <servlet>
+        <servlet-name>UniSphereRestServlet</servlet-name>
+        <servlet-class>org.glassfish.jersey.servlet.ServletContainer</servlet-class>
+        <init-param>
+            <param-name>jakarta.ws.rs.Application</param-name>
+            <param-value>com.unisphere.config.RestApplicationConfig</param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+    <servlet-mapping>
+        <servlet-name>UniSphereRestServlet</servlet-name>
+        <url-pattern>/api/*</url-pattern>
+    </servlet-mapping>
+
+</web-app>

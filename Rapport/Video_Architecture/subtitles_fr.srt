@@ -1,0 +1,131 @@
+1
+00:00:00,000 --> 00:00:05,500
+Dans cette partie, je vais présenter l'architecture logicielle de notre application UniSphere
+
+2
+00:00:05,500 --> 00:00:10,000
+ainsi que les choix technologiques adoptés pour sa réalisation.
+
+3
+00:00:10,000 --> 00:00:14,500
+UniSphere repose sur une architecture orientée services, appelée SOA.
+
+4
+00:00:14,500 --> 00:00:20,000
+L'objectif est de séparer les responsabilités et de faire communiquer les composants via des services web.
+
+5
+00:00:20,000 --> 00:00:25,000
+Notre application est organisée en plusieurs couches.
+
+6
+00:00:25,000 --> 00:00:32,000
+Tout d'abord, la couche présentation correspond à l'interface utilisateur développée avec React et TypeScript.
+
+7
+00:00:32,000 --> 00:00:39,000
+C'est la partie visible par l'étudiant : les tableaux de bord, les formulaires et les différents modules.
+
+8
+00:00:39,000 --> 00:00:48,000
+Ensuite, le backend est développé en Java 17 avec Jakarta EE 10 et déployé sur Apache Tomcat 10.1.
+
+9
+00:00:48,000 --> 00:00:54,500
+Le backend expose deux types de services web : les services SOAP, accessibles via /ws,
+
+10
+00:00:54,500 --> 00:01:01,000
+et les services REST, accessibles à travers le chemin /api.
+
+11
+00:01:01,000 --> 00:01:07,500
+La logique métier traite les demandes et applique les règles de fonctionnement de l'application.
+
+12
+00:01:07,500 --> 00:01:14,000
+Les DAO, ou Data Access Objects, assurent ensuite la communication avec la base de données.
+
+13
+00:01:14,000 --> 00:01:21,500
+Enfin, la couche de persistance utilise MySQL 8.4 pour stocker les données des étudiants,
+
+14
+00:01:21,500 --> 00:01:29,000
+des cours, des tâches, des offres professionnelles, des compétences et des autres modules.
+
+15
+00:01:29,000 --> 00:01:40,000
+Les traitements XML, XSD et XPath sont également réalisés dans le backend Java.
+
+16
+00:01:40,000 --> 00:01:43,000
+Le fonctionnement est simple.
+
+17
+00:01:43,000 --> 00:01:50,000
+Lorsqu'un étudiant réalise une action dans l'interface, le frontend envoie une requête HTTP vers le backend.
+
+18
+00:01:50,000 --> 00:01:58,000
+Le backend reçoit la requête, vérifie les informations, applique la logique métier et appelle le DAO si nécessaire.
+
+19
+00:01:58,000 --> 00:02:05,000
+MySQL retourne les données demandées, puis le backend renvoie la réponse au frontend pour mettre à jour l'interface.
+
+20
+00:02:05,000 --> 00:02:12,000
+Nous utilisons SOAP pour le service de gestion des étudiants UniStudent, avec des messages XML et un contrat WSDL.
+
+21
+00:02:12,000 --> 00:02:20,000
+Nous utilisons REST pour UniStudy, UniCareer, UniSkills, UniCommunity, UniCampus et UniAI, en HTTP et JSON.
+
+22
+00:02:20,000 --> 00:02:25,000
+Chaque technologie a été choisie selon son rôle dans le projet.
+
+23
+00:02:25,000 --> 00:02:32,000
+Java 17 a été choisi pour développer le backend grâce à sa robustesse et à son approche orientée objet.
+
+24
+00:02:32,000 --> 00:02:38,000
+Jakarta EE 10 fournit les API nécessaires à la création des services web et des composants serveur.
+
+25
+00:02:38,000 --> 00:02:44,000
+Apache Tomcat permet de déployer notre application Java sous forme d'un fichier WAR.
+
+26
+00:02:44,000 --> 00:02:51,000
+SOAP et WSDL exposent un service structuré avec un contrat précis, notamment pour la gestion des étudiants.
+
+27
+00:02:51,000 --> 00:02:58,000
+REST, HTTP et JSON offrent une communication simple et adaptée aux fonctionnalités de notre interface.
+
+28
+00:02:58,000 --> 00:03:05,000
+React et TypeScript permettent de construire une interface moderne avec des composants réutilisables et un typage statique.
+
+29
+00:03:05,000 --> 00:03:09,000
+MySQL assure le stockage relationnel des données.
+
+30
+00:03:09,000 --> 00:03:14,000
+XML, XSD et XPath permettent de structurer, valider et interroger les documents XML.
+
+31
+00:03:14,000 --> 00:03:20,000
+Enfin, Maven et JUnit facilitent la compilation, la génération du fichier WAR et les tests automatisés.
+
+32
+00:03:20,000 --> 00:03:25,500
+Pour conclure, cette architecture sépare clairement l'interface, les services, la logique métier et la persistance.
+
+33
+00:03:25,500 --> 00:03:30,000
+L'utilisation combinée de SOAP et REST démontre l'interopérabilité et la modularité d'UniSphere.

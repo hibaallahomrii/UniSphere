@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b132b"/>
+      <stop offset="100%" stop-color="#172546"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg2)"/>
+
+  <text x="800" y="64" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="34" font-weight="700">
+    Flux d'exécution et comparaison SOAP vs REST
+  </text>
+
+  <!-- Bandeau haut : Flux en 5 étapes -->
+  <rect x="80" y="105" width="1440" height="215" rx="18" fill="#101c38" stroke="#334155" stroke-width="2"/>
+  <text x="120" y="144" fill="#38bdf8" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="20" font-weight="700">
+    PARCOURS D'UNE REQUÊTE DE BOUT EN BOUT
+  </text>
+
+  <g font-family="Segoe UI, Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="115" y="170" width="230" height="110" rx="14" fill="#0f766e"/>
+    <text x="230" y="212" fill="#fff" font-size="20" font-weight="700">1. Interface React</text>
+    <text x="230" y="242" fill="#ccfbf1" font-size="16">Action de l'étudiant</text>
+    <text x="230" y="264" fill="#ccfbf1" font-size="15">Envoi requête HTTP</text>
+
+    <line x1="350" y1="225" x2="395" y2="225" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr)"/>
+
+    <rect x="400" y="170" width="230" height="110" rx="14" fill="#1d4ed8"/>
+    <text x="515" y="212" fill="#fff" font-size="20" font-weight="700">2. Tomcat 10.1</text>
+    <text x="515" y="242" fill="#dbeafe" font-size="16">Endpoints /ws ou /api</text>
+    <text x="515" y="264" fill="#dbeafe" font-size="15">Filtrage &amp; sécurité</text>
+
+    <line x1="635" y1="225" x2="680" y2="225" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr)"/>
+
+    <rect x="685" y="170" width="230" height="110" rx="14" fill="#1e3a8a"/>
+    <text x="800" y="212" fill="#fff" font-size="20" font-weight="700">3. Logique métier</text>
+    <text x="800" y="242" fill="#bfdbfe" font-size="16">Validation &amp; règles</text>
+    <text x="800" y="264" fill="#bfdbfe" font-size="15">Contrôle étudiant</text>
+
+    <line x1="920" y1="225" x2="965" y2="225" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr)"/>
+
+    <rect x="970" y="170" width="230" height="110" rx="14" fill="#312e81"/>
+    <text x="1085" y="212" fill="#fff" font-size="20" font-weight="700">4. Couche DAO</text>
+    <text x="1085" y="242" fill="#e0e7ff" font-size="16">Requêtes JDBC SQL</text>
+    <text x="1085" y="264" fill="#e0e7ff" font-size="15">Isolation des données</text>
+
+    <line x1="1205" y1="225" x2="1250" y2="225" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr)"/>
+
+    <rect x="1255" y="170" width="230" height="110" rx="14" fill="#0f172a" stroke="#60a5fa" stroke-width="2"/>
+    <text x="1370" y="212" fill="#fff" font-size="20" font-weight="700">5. MySQL 8.4</text>
+    <text x="1370" y="242" fill="#93c5fd" font-size="16">Lecture / écriture</text>
+    <text x="1370" y="264" fill="#93c5fd" font-size="15">Retour vers UI</text>
+  </g>
+
+  <!-- Comparatif SOAP vs REST -->
+  <g font-family="Segoe UI, Inter, Arial, sans-serif">
+    <!-- Carte SOAP -->
+    <rect x="80" y="360" width="690" height="470" rx="22" fill="#1c1917" stroke="#f59e0b" stroke-width="3"/>
+    <rect x="80" y="360" width="690" height="58" rx="22" fill="#b45309"/>
+    <text x="425" y="398" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">
+      SOAP — Services contractuels (/ws/*)
+    </text>
+    <text x="125" y="470" fill="#fde68a" font-size="21" font-weight="700">• Chemin : /ws/students et /ws/health</text>
+    <text x="125" y="518" fill="#e7e5e4" font-size="20">• Messages structurés en XML (enveloppe SOAP + JAXB)</text>
+    <text x="125" y="566" fill="#e7e5e4" font-size="20">• Contrat formel exposé via WSDL (?wsdl)</text>
+    <text x="125" y="614" fill="#e7e5e4" font-size="20">• Gestion d'erreurs typée via UniStudentFault</text>
+    <rect x="125" y="655" width="600" height="135" rx="14" fill="#292524" stroke="#d97706" stroke-width="1.5"/>
+    <text x="150" y="695" fill="#fbbf24" font-size="19" font-weight="700">Service réel : UniStudentService</text>
+    <text x="150" y="730" fill="#d6d3d1" font-size="18">addStudent • getStudentById • getStudentByMatricule</text>
+    <text x="150" y="762" fill="#d6d3d1" font-size="18">listStudents • updateStudent • deactivateStudent</text>
+
+    <!-- Carte REST -->
+    <rect x="830" y="360" width="690" height="470" rx="22" fill="#0d2326" stroke="#14b8a6" stroke-width="3"/>
+    <rect x="830" y="360" width="690" height="58" rx="22" fill="#0f766e"/>
+    <text x="1175" y="398" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="700">
+      REST — API orientées ressources (/api/*)
+    </text>
+    <text x="875" y="470" fill="#99f6e4" font-size="21" font-weight="700">• Chemin : /api/* (Eclipse Jersey 3.1)</text>
+    <text x="875" y="518" fill="#e2e8f0" font-size="20">• Communication HTTP standard (GET, POST, PUT, DELETE)</text>
+    <text x="875" y="566" fill="#e2e8f0" font-size="20">• Échanges légers principalement au format JSON</text>
+    <text x="875" y="614" fill="#e2e8f0" font-size="20">• Authentification Bearer et codes HTTP normalisés</text>
+    <rect x="875" y="655" width="600" height="135" rx="14" fill="#133337" stroke="#14b8a6" stroke-width="1.5"/>
+    <text x="900" y="695" fill="#5eead4" font-size="19" font-weight="700">Modules exposés en REST :</text>
+    <text x="900" y="730" fill="#cbd5e1" font-size="18">UniStudy • UniCareer • UniSkills • UniCommunity</text>
+    <text x="900" y="762" fill="#cbd5e1" font-size="18">UniCampus • UniAI (+ /api/resources/* côté backend)</text>
+  </g>
+</svg>

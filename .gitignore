@@ -1,0 +1,40 @@
+
+# ==========================================
+# UniSphere - Git Ignore
+# ==========================================
+
+# Maven / Java
+**/target/
+*.war
+*.jar
+*.class
+.classpath
+.project
+.settings/
+
+# Node / Vite / React
+**/node_modules/
+unisphere-frontend/dist/
+**/dist/
+*.tsbuildinfo
+
+# IDE & OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Fichiers de configuration sensibles
+unisphere-backend/src/main/resources/db.properties
+.env
+.env.*
+!.env.example
+unisphere-frontend/.env.local
+
+# Sauvegardes de bases de données
+unisphere_backup_before_v2.sql
+unisphere_backup_before_v3.sql
+
+# Logs
+*.log

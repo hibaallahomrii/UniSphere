@@ -1,0 +1,6 @@
+
+# UniSphere - MySQL Configuration Example
+
+db.url=jdbc:mysql://localhost:3306/unisphere_db?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+db.user=YOUR_MYSQL_USERNAME
+db.password=YOUR_MYSQL_PASSWORD

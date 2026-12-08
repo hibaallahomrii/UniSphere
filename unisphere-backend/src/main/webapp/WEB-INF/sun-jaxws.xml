@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<endpoints version="2.0" xmlns="http://java.sun.com/xml/ns/jax-ws/ri/runtime">
+    <!--
+        Note : Dans sun-jaxws.xml, url-pattern inclut le préfixe /ws/ défini dans web.xml.
+        Endpoint de test Phase 1 (sera complété en Phase 2 par UniStudentService).
+    -->
+    <endpoint
+        name="HealthSoapService"
+        implementation="com.unisphere.service.soap.HealthSoapServiceImpl"
+        url-pattern="/ws/health"/>
+
+    <endpoint
+        name="UniStudentService"
+        implementation="com.unisphere.service.soap.UniStudentServiceImpl"
+        url-pattern="/ws/students"/>
+</endpoints>

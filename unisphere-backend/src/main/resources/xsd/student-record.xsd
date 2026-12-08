@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://unisphere.com/xml/student"
+           xmlns:tns="http://unisphere.com/xml/student"
+           elementFormDefault="qualified">
+
+    <!-- Élément racine : dossier officiel d'un étudiant (UniStudent) -->
+    <xs:element name="studentRecord" type="tns:StudentRecordType"/>
+
+    <!-- Élément racine alternatif : annuaire d'étudiants (utile pour exports et requêtes XPath) -->
+    <xs:element name="studentsDirectory" type="tns:StudentsDirectoryType"/>
+
+    <xs:complexType name="StudentsDirectoryType">
+        <xs:sequence>
+            <xs:element name="studentRecord" type="tns:StudentRecordType" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+        <xs:attribute name="university" type="xs:string" use="optional" default="UniSphere"/>
+    </xs:complexType>
+
+    <xs:complexType name="StudentRecordType">
+        <xs:sequence>
+            <xs:element name="id" type="xs:int" minOccurs="0"/>
+            <xs:element name="matricule" type="tns:MatriculeType"/>
+            <xs:element name="firstName" type="tns:NonEmptyString"/>
+            <xs:element name="lastName" type="tns:NonEmptyString"/>
+            <xs:element name="email" type="tns:EmailType"/>
+            <xs:element name="major" type="tns:NonEmptyString"/>
+            <xs:element name="academicLevel" type="tns:AcademicLevelType"/>
+            <xs:element name="semester" type="tns:SemesterType"/>
+            <xs:element name="role" type="tns:RoleType" default="STUDENT"/>
+            <xs:element name="active" type="xs:boolean" default="true"/>
+        </xs:sequence>
+    </xs:complexType>
+
+    <xs:simpleType name="NonEmptyString">
+        <xs:restriction base="xs:string">
+            <xs:minLength value="2"/>
+            <xs:maxLength value="150"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="MatriculeType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="UNI-[0-9]{4}-[0-9]{3,5}"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="EmailType">
+        <xs:restriction base="xs:string">
+            <xs:pattern value="[^@\s]+@[^@\s]+\.[^@\s]+"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="AcademicLevelType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="L1"/>
+            <xs:enumeration value="L2"/>
+            <xs:enumeration value="L3"/>
+            <xs:enumeration value="M1"/>
+            <xs:enumeration value="M2"/>
+            <xs:enumeration value="ING1"/>
+            <xs:enumeration value="ING2"/>
+            <xs:enumeration value="ING3"/>
+            <xs:enumeration value="STAFF"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="SemesterType">
+        <xs:restriction base="xs:int">
+            <xs:minInclusive value="1"/>
+            <xs:maxInclusive value="10"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <xs:simpleType name="RoleType">
+        <xs:restriction base="xs:string">
+            <xs:enumeration value="STUDENT"/>
+            <xs:enumeration value="ADMIN"/>
+        </xs:restriction>
+    </xs:simpleType>
+
+</xs:schema>

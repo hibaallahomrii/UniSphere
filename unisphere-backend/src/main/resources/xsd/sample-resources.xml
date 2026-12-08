@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<resourcesCatalog xmlns="http://unisphere.com/xml/resources" version="1.0">
+    <resource id="1" type="COURS" semester="5">
+        <title>Support complet XML, XSD et XPath</title>
+        <description>Cours détaillé avec exemples de validation XSD et expressions XPath</description>
+        <subject>SOA</subject>
+        <resourceUrl>https://unisphere.edu/docs/soa-xml-xsd-xpath.pdf</resourceUrl>
+        <authorMatricule>UNI-2026-001</authorMatricule>
+    </resource>
+    <resource id="2" type="TD" semester="5">
+        <title>TD1 - Création d'un service SOAP avec JAX-WS</title>
+        <description>Série d'exercices pratiques sur @WebService et JAXB</description>
+        <subject>SOA</subject>
+        <resourceUrl>https://unisphere.edu/docs/td1-jaxws-soap.pdf</resourceUrl>
+        <authorMatricule>UNI-2026-001</authorMatricule>
+    </resource>
+    <resource id="3" type="RESUME" semester="5">
+        <title>Fiche révision Jakarta REST (Jersey 3.1)</title>
+        <description>Résumé des annotations @Path, @GET, @POST, @PUT, @DELETE</description>
+        <subject>Jakarta EE</subject>
+        <resourceUrl>https://unisphere.edu/docs/fiche-jersey-3.pdf</resourceUrl>
+        <authorMatricule>UNI-2026-002</authorMatricule>
+    </resource>
+    <resource id="4" type="TP" semester="4">
+        <title>TP2 - Développement Frontend React TypeScript</title>
+        <description>Consommation d'API REST avec fetch et typage strict</description>
+        <subject>Développement Web</subject>
+        <resourceUrl>https://unisphere.edu/docs/tp2-react-ts.pdf</resourceUrl>
+        <authorMatricule>UNI-2026-003</authorMatricule>
+    </resource>
+    <resource id="5" type="EXAMEN" semester="6">
+        <title>Sujet Examen - Bases de Données et JDBC</title>
+        <description>Épreuve corrigée sur la modélisation relationnelle MySQL 8.4</description>
+        <subject>Bases de Données</subject>
+        <resourceUrl>https://unisphere.edu/docs/exam-mysql-2026.pdf</resourceUrl>
+        <authorMatricule>UNI-2026-001</authorMatricule>
+    </resource>
+</resourcesCatalog>
